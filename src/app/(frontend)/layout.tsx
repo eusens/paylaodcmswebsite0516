@@ -15,6 +15,7 @@ import { draftMode } from 'next/headers'
 
 import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
+import Script from 'next/script'
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
@@ -38,6 +39,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
           <Footer />
         </Providers>
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="r97S3JilUI0F+zJYQQB83A"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
